@@ -28,6 +28,7 @@ STYLE = {
     "apk-strings":        {"bg": (245, 158, 11), "dark": (217, 119, 6), "glyph": "text"},
     "text-tools":         {"bg": (244, 63, 94), "dark": (225, 29, 72), "glyph": "text"},
     "run-shell":          {"bg": (34, 197, 94), "dark": (21, 128, 61), "glyph": "prompt"},
+    "app-id-editor":      {"bg": (59, 130, 246), "dark": (29, 78, 216), "glyph": "id"},
 }
 
 FONT_CANDIDATES = [
@@ -69,6 +70,9 @@ def draw_glyph(draw, kind, bg):
     elif kind == "prompt":
         font = load_font(120)
         draw.text((144, 144), ">_", font=font, fill=c, anchor="mm")
+    elif kind == "id":
+        font = load_font(100)
+        draw.text((144, 144), "ID", font=font, fill=c, anchor="mm")
     else:  # text
         font = load_font(130)
         draw.text((144, 144), "Aa", font=font, fill=c, anchor="mm")

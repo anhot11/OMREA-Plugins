@@ -23,6 +23,7 @@ OpenManager trae por defecto el repositorio oficial (`uamo11/OpenManager-Plugins
 | `dist/apk-strings-1.0.0.omplugin` | `com.anhot11.omrea.apk-strings` | Extrae las **cadenas imprimibles** de un APK, DEX, JAR, `.so` o binario a `<nombre>.strings.txt` junto al archivo. Usa `strings` si existe (plugin Linux/TermEx) o `grep` integrado. Longitud mínima ajustable. | `file.read`, `terminal.exec` |
 | `dist/text-tools-1.0.0.omplugin` | `com.anhot11.omrea.text-tools` | Cinco herramientas **sin conexión** en el menú de selección del editor: SHA-256, Base64 ida/vuelta, URL encode/decode del texto seleccionado. | `editor.selection`, `clipboard.write` |
 | `dist/run-shell-1.0.0.omplugin` | `com.anhot11.omrea.run-shell` | Ejecuta un script **`.sh`** desde la lista de archivos en la terminal integrada (como el Python Runner con `.py`). Intérprete `auto`/`sh`/`bash`/`ksh`/`ash` y modo `-x`. | `terminal.exec`, `file.read` |
+| `dist/app-id-editor-1.0.0.omplugin` | `com.anhot11.omrea.app-id-editor` | Edita **identificadores de apps**: *Show App IDs* imprime los que varían entre teléfonos (android_id, serial, modelo); *Set APK Package ID* cambia el id de paquete de un APK con el apktool integrado y lo recompila sin firmar; *Randomize App IDs* escribe un `android_id` nuevo (y `ro.serialno` con root), a la manera de los viejos scripts CLEAR AB pero portables. | `file.read`, `terminal.exec` |
 
 Todos funcionan **sin root, sin Termux y sin instalar nada**: usan lo que OpenManager ya trae (`apktool`, `om-box`, el shell del teléfono).
 
@@ -40,8 +41,21 @@ python3 scripts/build_registry.py   # construye dist/*.omplugin y registry.json
 python3 scripts/build_registry.py --check   # comprueba que están al día
 ```
 
+## Verificación en un emulador Android (CI)
+
+Como hace OpenManager, este repo levanta un **emulador Android en GitHub Actions**
+(`.github/workflows/emulator.yml`, pixel_6 / API 29), instala el APK oficial de
+OpenManager y ejecuta **cada acción de cada plugin** contra archivos de prueba:
+`tools/simulate_command.py` sustituye los placeholders igual que la app
+(`buildSafeCommand`) y `tools/emulator-plugin-test.sh` corre el resultado en el
+shell del teléfono con las propias herramientas de OM (`om-box` y su `apktool`,
+sacados del APK instalado). Comprueba salidas reales (APKs recompilados, smali
+parcheado, `network_security_config.xml`, cadenas extraídas…) y sube
+capturas y logcat como artefacto. El workflow *Validate* además verifica que
+`dist/` y `registry.json` estén al día en cada push.
+
 El formato completo está en [SCHEMA.md](SCHEMA.md). Cada `.omplugin` es un ZIP reproducible (entradas sin comprimir, marca fija) con `manifest.json` e `icon.png`; el `registry.json` de la raíz indexa todo con su SHA-256.
 
 ## English summary
 
-Reverse-engineering plugins for OpenManager: **PairIP bypass** (scan + apktool-based patch for Google's VM-based Play protection), **root-detection bypass** for smali, **SSL-pinning bypass** (network security config generator, pin stripper, smali marker patcher), **APK strings extractor**, offline **text tools** for the editor (SHA-256/Base64/URL) and a **shell script runner**. All declarative `.omplugin` packages following the official schema v1, verified with SHA-256, no root or Termux needed. Add the repo `anhot11/OMREA-Plugins` in OpenManager's *Tools → Extensions & Themes → Repos*.
+Reverse-engineering plugins for OpenManager: **PairIP bypass** (scan + apktool-based patch for Google's VM-based Play protection), **root-detection bypass** for smali, **SSL-pinning bypass** (network security config generator, pin stripper, smali marker patcher), **app ID editor** (show / change / randomize app identifiers), **APK strings extractor**, offline **text tools** for the editor (SHA-256/Base64/URL) and a **shell script runner**. All declarative `.omplugin` packages following the official schema v1, verified with SHA-256, no root or Termux needed, and every terminal command is tested on a real Android emulator in CI. Add the repo `anhot11/OMREA-Plugins` in OpenManager's *Tools → Extensions & Themes → Repos*.

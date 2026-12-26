@@ -44,6 +44,52 @@
     },
     {
       "format": "omplugin",
+      "id": "com.anhot11.omrea.app-id-editor",
+      "name": "App ID Editor",
+      "version": "1.0.0",
+      "author": "anhot11",
+      "description": "Edit app identifiers in three ways. Show IDs prints the identifiers that vary between phones (android_id, serial, model) before you touch them; Set APK Package rewrites the package id of an APK with the built-in apktool and rebuilds it unsigned; Randomize IDs writes a fresh android_id (and ro.serialno with a root session), like the old CLEAR AB scripts but portable across phones.",
+      "downloadUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/dist/app-id-editor-1.0.0.omplugin",
+      "sha256": "0693967fc0f48a04da139ed39e023f0e015c8a28842b398105b8dade876a4676",
+      "sizeBytes": 7559,
+      "permissions": [
+        "file.read",
+        "terminal.exec"
+      ],
+      "tags": [
+        "plugin",
+        "app-id-editor"
+      ],
+      "category": "Reverse Engineering",
+      "iconUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/plugins/app-id-editor/icon.png?v=3f423a93",
+      "screenshots": [
+        "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/plugins/app-id-editor/preview.png"
+      ],
+      "settings": [
+        {
+          "key": "new_package",
+          "title": "New package ID for the APK",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Used by Set APK Package, e.g. com.example.myapp. Letters, digits, dot and underscore."
+        },
+        {
+          "key": "random_serial",
+          "title": "Also randomize ro.serialno",
+          "type": "bool",
+          "defaultValue": "false",
+          "description": "Randomize IDs also changes ro.serialno with resetprop, which needs a root session."
+        }
+      ],
+      "translations": {
+        "es": {
+          "description": "Edita identificadores de apps de tres formas. Show IDs imprime los identificadores que varían entre teléfonos (android_id, serial, modelo) antes de tocarlos; Set APK Package reescribe el id de paquete de un APK con el apktool integrado y lo recompila sin firmar; Randomize IDs escribe un android_id nuevo (y ro.serialno con sesión root), como los viejos scripts CLEAR AB pero portables entre teléfonos."
+        }
+      },
+      "minVersionCode": 243
+    },
+    {
+      "format": "omplugin",
       "id": "com.anhot11.omrea.bypass-pairip",
       "name": "PairIP Bypass",
       "version": "1.0.0",

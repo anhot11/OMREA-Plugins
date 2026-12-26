@@ -1,0 +1,73 @@
+{
+  "format": "omplugin",
+  "schemaVersion": 1,
+  "id": "com.anhot11.omrea.app-id-editor",
+  "name": "App ID Editor",
+  "version": "1.0.0",
+  "author": "anhot11",
+  "category": "Reverse Engineering",
+  "icon": "icon.png",
+  "minVersionCode": 243,
+  "description": "Edit app identifiers in three ways. Show IDs prints the identifiers that vary between phones (android_id, serial, model) before you touch them; Set APK Package rewrites the package id of an APK with the built-in apktool and rebuilds it unsigned; Randomize IDs writes a fresh android_id (and ro.serialno with a root session), like the old CLEAR AB scripts but portable across phones.",
+  "permissions": [
+    "file.read",
+    "terminal.exec"
+  ],
+  "settings": [
+    {
+      "key": "new_package",
+      "title": "New package ID for the APK",
+      "type": "string",
+      "defaultValue": "",
+      "description": "Used by Set APK Package, e.g. com.example.myapp. Letters, digits, dot and underscore."
+    },
+    {
+      "key": "random_serial",
+      "title": "Also randomize ro.serialno",
+      "type": "bool",
+      "defaultValue": "false",
+      "description": "Randomize IDs also changes ro.serialno with resetprop, which needs a root session."
+    }
+  ],
+  "actions": [
+    {
+      "id": "show_ids",
+      "type": "folder_action",
+      "title": "Show App IDs",
+      "icon": "terminal",
+      "runner": {
+        "kind": "terminal_command",
+        "commandTemplate": "echo == Current app IDs ==; echo \"android_id: $(settings get secure android_id 2>/dev/null)\"; echo \"ro.serialno: $(getprop ro.serialno 2>/dev/null)\"; echo \"model: $(getprop ro.product.model 2>/dev/null)\"; echo \"android: $(getprop ro.build.version.release 2>/dev/null)\"",
+        "cwd": "{dir}"
+      }
+    },
+    {
+      "id": "set_apk_package",
+      "type": "file_action",
+      "title": "Set APK Package ID",
+      "extensions": ["apk"],
+      "icon": "terminal",
+      "runner": {
+        "kind": "terminal_command",
+        "commandTemplate": "_f={path}; _p={setting.new_package}; _d={stem}_appid; _o={stem}-newid.apk; echo == App ID editor: {name} ==; if [ -z \"$_p\" ]; then echo \"Set 'New package ID' in the plugin settings first.\"; exit 1; fi; case \"$_p\" in *[!a-zA-Z0-9._]*) echo \"Invalid package ID: $_p\"; exit 1 ;; esac; command -v apktool >/dev/null 2>&1 || { echo \"apktool was not found in the terminal\"; exit 1; }; apktool d -f -o \"{$_d}\" \"{$_f}\" || exit 1; _m=\"{$_d}/AndroidManifest.xml\"; if [ -f \"$_m\" ]; then _old=$(grep -o 'package=\"[^\"]*\"' \"$_m\" | head -n 1 | cut -d '\"' -f 2); if [ -n \"$_old\" ]; then _c=$(cat \"$_m\"); _c=${_c/\"$_old\"/\"$_p\"}; printf '%s\\n' \"$_c\" >\"$_m\"; echo \"package: $_old -> $_p\"; fi; fi; apktool b \"{$_d}\" -o \"{$_o}\" || exit 1; echo \"OK: $_o (unsigned)\"; echo \"Sign it with OpenManager (APK > Sign) and install it.\"",
+        "cwd": "{dir}"
+      }
+    },
+    {
+      "id": "randomize_ids",
+      "type": "folder_action",
+      "title": "Randomize App IDs",
+      "icon": "terminal",
+      "runner": {
+        "kind": "terminal_command",
+        "commandTemplate": "echo == App ID editor: randomizing ==; _n=$(head -c 24 /dev/urandom | tr -dc 'a-f0-9' | head -c 16); if settings put secure android_id \"$_n\" 2>/dev/null; then echo \"android_id -> $(settings get secure android_id)\"; else echo \"android_id: could not write (needs a root or Shizuku session)\"; fi; if [ {setting.random_serial} = \"true\" ]; then if command -v resetprop >/dev/null 2>&1; then _s=$(head -c 16 /dev/urandom | tr -dc '0-9' | head -c 8); resetprop ro.serialno \"$_s\" && echo \"ro.serialno -> $(getprop ro.serialno)\"; else echo \"resetprop not available: serial unchanged\"; fi; fi; echo \"Done. Some IDs apply after a reboot or an app restart.\"",
+        "cwd": "{dir}"
+      }
+    }
+  ],
+  "translations": {
+    "es": {
+      "description": "Edita identificadores de apps de tres formas. Show IDs imprime los identificadores que varían entre teléfonos (android_id, serial, modelo) antes de tocarlos; Set APK Package reescribe el id de paquete de un APK con el apktool integrado y lo recompila sin firmar; Randomize IDs escribe un android_id nuevo (y ro.serialno con sesión root), como los viejos scripts CLEAR AB pero portables entre teléfonos."
+    }
+  }
+}

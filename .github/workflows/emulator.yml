@@ -1,0 +1,61 @@
+name: Emulator Verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  emulator:
+    name: Plugin commands on an Android emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Enable KVM group perms
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Ensure Android SDK permissions
+        run: |
+          sudo chown -R $USER:$USER "$ANDROID_HOME" 2>/dev/null || true
+          sudo chmod -R u+rwX "$ANDROID_HOME" 2>/dev/null || true
+          rm -rf "$ANDROID_HOME/.downloadIntermediates" 2>/dev/null || true
+
+      - name: Download the latest OpenManager release
+        run: |
+          mkdir -p apk-to-test
+          URL=$(curl -s https://api.github.com/repos/uamo11/OpenManager/releases/latest | grep -o 'https://[^"]*-release\.apk' | head -n 1)
+          echo "Downloading $URL"
+          curl -sL "$URL" -o apk-to-test/openmanager-release.apk
+          test -s apk-to-test/openmanager-release.apk
+
+      - name: Run plugin verification on Android Emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio
+          script: ./tools/emulator-plugin-test.sh
+
+      - name: Upload screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: omrea-emulator-screenshots
+          path: |
+            screenshots/
+            emulator-logcat.log
+          retention-days: 10
