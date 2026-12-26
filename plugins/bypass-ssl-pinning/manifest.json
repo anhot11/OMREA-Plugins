@@ -34,7 +34,7 @@
       "icon": "terminal",
       "runner": {
         "kind": "terminal_command",
-        "commandTemplate": "_s={path}; _t=\"{$_s}.tmp\"; while IFS= read -r _line; do case \"$_line\" in *\"<pin-set\"*) ;; *\"<pin \"*) ;; *\"</pin>\"*) ;; *\"</pin-set>\"*) ;; *) printf '%s\\n' \"$_line\" ;; esac; done <\"$_s\" >\"$_t\"; mv \"$_t\" \"$_s\"; echo == Pins removed from: {name} ==; echo 'Check that it keeps <trust-anchors> with <certificates src=\"system\" /> and <certificates src=\"user\" />.'",
+        "commandTemplate": "_s={path}; _t=\"${_s}.tmp\"; while IFS= read -r _line; do case \"$_line\" in *\"<pin-set\"*) ;; *\"<pin \"*) ;; *\"</pin>\"*) ;; *\"</pin-set>\"*) ;; *) printf '%s\\n' \"$_line\" ;; esac; done <\"$_s\" >\"$_t\"; mv \"$_t\" \"$_s\"; echo == Pins removed from: {name} ==; echo 'Check that it keeps <trust-anchors> with <certificates src=\"system\" /> and <certificates src=\"user\" />.'",
         "cwd": "{dir}"
       }
     },
@@ -46,7 +46,7 @@
       "icon": "terminal",
       "runner": {
         "kind": "terminal_command",
-        "commandTemplate": "_s={path}; _t=\"{$_s}.tmp\"; while IFS= read -r _line; do _line=${_line/\"CertificatePinner\"/\"CertificatePinnerBypass\"}; _line=${_line/\"certificatePinner\"/\"certificatePinnerBypass\"}; _line=${_line/\"pin-sha256\"/\"pin-sha256-bypass\"}; _line=${_line/\"Public-Key-Pins\"/\"Public-Key-Pins-Bypass\"}; _line=${_line/\"ssl-pinning\"/\"ssl-pinning-bypass\"}; _line=${_line/\"SSL-Pinning\"/\"SSL-Pinning-Bypass\"}; printf '%s\\n' \"$_line\" >>\"$_t\"; done <\"$_s\"; mv \"$_t\" \"$_s\"; echo == Pinning markers patched in: {name} ==; echo \"For a full bypass also generate a network_security_config.xml with the folder action.\"",
+        "commandTemplate": "_s={path}; _t=\"${_s}.tmp\"; while IFS= read -r _line; do _line=${_line/\"CertificatePinner\"/\"CertificatePinnerBypass\"}; _line=${_line/\"certificatePinner\"/\"certificatePinnerBypass\"}; _line=${_line/\"pin-sha256\"/\"pin-sha256-bypass\"}; _line=${_line/\"Public-Key-Pins\"/\"Public-Key-Pins-Bypass\"}; _line=${_line/\"ssl-pinning\"/\"ssl-pinning-bypass\"}; _line=${_line/\"SSL-Pinning\"/\"SSL-Pinning-Bypass\"}; printf '%s\\n' \"$_line\" >>\"$_t\"; done <\"$_s\"; mv \"$_t\" \"$_s\"; echo == Pinning markers patched in: {name} ==; echo \"For a full bypass also generate a network_security_config.xml with the folder action.\"",
         "cwd": "{dir}"
       }
     }

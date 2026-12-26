@@ -50,7 +50,7 @@
       "author": "anhot11",
       "description": "Edit app identifiers in three ways. Show IDs prints the identifiers that vary between phones (android_id, serial, model) before you touch them; Set APK Package rewrites the package id of an APK with the built-in apktool and rebuilds it unsigned; Randomize IDs writes a fresh android_id (and ro.serialno with a root session), like the old CLEAR AB scripts but portable across phones.",
       "downloadUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/dist/app-id-editor-1.0.0.omplugin",
-      "sha256": "0693967fc0f48a04da139ed39e023f0e015c8a28842b398105b8dade876a4676",
+      "sha256": "c87ca48e4f5f21389ff769caf535748be8b0f567567a8435baf0e4106c5ec6ee",
       "sizeBytes": 7559,
       "permissions": [
         "file.read",
@@ -96,7 +96,7 @@
       "author": "anhot11",
       "description": "Scan and patch Google's PairIP protection: the VM-based check (libpairipcore.so) behind the \"Get this app from Play\" screen. Scan lists the PairIP and Play Integrity markers inside an APK; Bypass decodes it with the built-in apktool, removes the PairIP native libraries, neutralizes the pairip strings in the PairIP/Integrity smali and in AndroidManifest.xml, and rebuilds an unsigned APK to sign with OpenManager's own signer.",
       "downloadUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/dist/bypass-pairip-1.0.0.omplugin",
-      "sha256": "b112048d74d8b5865591b71fd8d467410147ccbf7ad6646519bcfdfe611a80d7",
+      "sha256": "6a15f8a5663c42b1089a907fe7b58c901482172a1efdd6ef03bf710b10563dd0",
       "sizeBytes": 8474,
       "permissions": [
         "file.read",
@@ -148,8 +148,8 @@
       "author": "anhot11",
       "description": "Patch root-detection strings in a .smali file right inside OpenManager. Scan reports which common root markers it contains (su paths, test-keys, Magisk, Xposed, superuser, rooted); the patch replaces the classic ones with harmless values and accepts your own from=to pairs in the settings. A .orig backup is kept when you ask for it.",
       "downloadUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/dist/bypass-root-detect-1.0.0.omplugin",
-      "sha256": "db33ea91e6032e1a85618c7049771d53360555e4bd7cba01ba25a78a99e26656",
-      "sizeBytes": 7513,
+      "sha256": "d79f10fedbde64db85ce6bbe81f2511189b06381181ac03a5154ef6a5cd9d372",
+      "sizeBytes": 7509,
       "permissions": [
         "file.read",
         "terminal.exec"
@@ -193,7 +193,7 @@
       "author": "anhot11",
       "description": "Three tools to get past certificate pinning. Generate writes a ready network_security_config.xml (trusts user-installed CA certificates, no pins) into a folder; Strip Pins removes the <pin-set> entries from an existing config XML; Patch Smali neutralizes the common pinning markers (CertificatePinner, pin-sha256, Public-Key-Pins, ssl-pinning) in a .smali file.",
       "downloadUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/dist/bypass-ssl-pinning-1.0.0.omplugin",
-      "sha256": "0b49df66d1f7a31d2571901ff10ac0f3b1459013d6fab845a6d352e38603a9ba",
+      "sha256": "0ea830543362cf23ca63f4de3916b4a121afb594052e9e148531871b3cf10f0b",
       "sizeBytes": 6367,
       "permissions": [
         "file.read",
