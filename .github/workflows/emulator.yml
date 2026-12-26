@@ -32,9 +32,16 @@ jobs:
           rm -rf "$ANDROID_HOME/.downloadIntermediates" 2>/dev/null || true
 
       - name: Download the latest OpenManager release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p apk-to-test
-          URL=$(curl -s https://api.github.com/repos/uamo11/OpenManager/releases/latest | grep -o 'https://[^"]*-release\.apk' | head -n 1)
+          JSON=$(curl -s -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/uamo11/OpenManager/releases/latest)
+          URL=$(echo "$JSON" | grep -o 'https://[^"]*-release\.apk' | head -n 1)
+          if [ -z "$URL" ]; then
+            echo "latest release query failed, falling back to a known version"
+            URL="https://github.com/uamo11/OpenManager/releases/download/v3.8.14/OpenManager-v3.8.14-release.apk"
+          fi
           echo "Downloading $URL"
           curl -sL "$URL" -o apk-to-test/openmanager-release.apk
           test -s apk-to-test/openmanager-release.apk
