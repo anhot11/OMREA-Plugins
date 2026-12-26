@@ -51,7 +51,10 @@ if [ -z "$OM_APK" ]; then
     echo "ERROR: no OpenManager APK in apk-to-test/"
     exit 1
 fi
-adb install -r -d -t "$OM_APK" > /dev/null
+adb install -r -d -t "$OM_APK" > /dev/null 2>&1 ||
+adb install -r -d -t --abi armeabi-v7a "$OM_APK" > /dev/null 2>&1 ||
+adb install -r -d -t --abi arm64-v8a "$OM_APK" > /dev/null 2>&1 ||
+{ echo "ERROR: OpenManager would not install on this emulator"; exit 1; }
 adb shell pm grant com.y.om android.permission.READ_EXTERNAL_STORAGE 2>/dev/null || true
 adb shell pm grant com.y.om android.permission.WRITE_EXTERNAL_STORAGE 2>/dev/null || true
 
@@ -77,7 +80,15 @@ if [ -z "$USED_ABI" ]; then
 fi
 echo "  using om-box for $USED_ABI"
 adb push ombox/libom_box.so "$WORK/om-box/libom_box.so" > /dev/null
-adb shell "cd $WORK/om-box && for n in grep egrep fgrep find cat head tail tar xxd sha256sum base64 stat ls; do ln -sf libom_box.so $n; done" > /dev/null
+# Link the applets only when the library can actually execute on this device
+# (ARM libs on an x86_64 image need ARM translation; without it the device's
+# own toybox tools cover grep/find/head/tr for the tests).
+if adb shell "$WORK/om-box/cat /dev/null" > /dev/null 2>&1; then
+    echo "  om-box executes here: linking its applets into PATH"
+    adb shell "cd $WORK/om-box && for n in grep egrep fgrep find cat head tail tar xxd sha256sum base64 stat ls; do ln -sf libom_box.so $n; done" > /dev/null
+else
+    echo "  note: om-box libs cannot execute here; the device's own tools will be used"
+fi
 {
     echo '#!/system/bin/sh'
     echo "export CLASSPATH=$OM_PATH"
