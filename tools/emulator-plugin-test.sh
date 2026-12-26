@@ -21,15 +21,17 @@ fail() { echo "  FAIL: $1"; FAILURES=$((FAILURES + 1)); }
 step() { echo; echo "=== $1 ==="; }
 
 # run_cmd <label> <manifest> <action> <path> [settings...]
-# Simulates, pushes and executes one plugin action; echoes its output.
+# Simulates, pushes and executes one plugin action with the working directory
+# OpenManager would give it ({dir}); echoes its output.
 run_cmd() {
     local manifest="$1" action="$2" path="$3"
     shift 3
-    local cmdfile
+    local cmdfile cwd
+    cwd=$(python3 tools/simulate_command.py "$manifest" "$action" --path "$path" --print-cwd)
     cmdfile=$(mktemp)
     python3 tools/simulate_command.py "$manifest" "$action" --path "$path" --settings "$@" > "$cmdfile"
     adb push "$cmdfile" "$WORK/cmd.sh" > /dev/null
-    adb shell "export PATH=$WORK/om-box:\$PATH; cd $WORK; sh cmd.sh"
+    adb shell "export PATH=$WORK/om-box:\$PATH; cd $cwd; sh cmd.sh"
     rm -f "$cmdfile"
 }
 
@@ -181,6 +183,8 @@ cat > fixtures/hello.sh <<'EOF'
 echo hello-from-omrea
 EOF
 adb push fixtures "$WORK/fix" > /dev/null
+adb shell "mkdir -p $WORK/fix/nsdir" > /dev/null
+echo "  fix/ contains: $(adb shell ls "$WORK/fix" | tr -d '\r' | tr '\n' ' ')"
 
 step "Build the fixture APK with the built-in apktool"
 OUT=$(dev_cmd "apktool b fix/proj -o fix/test.apk && echo APKBUILT")

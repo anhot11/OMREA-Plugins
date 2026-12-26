@@ -31,6 +31,8 @@ def main():
     ap.add_argument("action_id")
     ap.add_argument("--path", default="/data/local/tmp/omtest/app.apk")
     ap.add_argument("--settings", nargs="*", default=[])
+    ap.add_argument("--print-cwd", action="store_true",
+                    help="print only the working directory OpenManager would use")
     args = ap.parse_args()
 
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
@@ -45,6 +47,9 @@ def main():
         directory = path.rstrip("/") or "/"
     else:
         directory = path.rsplit("/", 1)[0] if "/" in path else "/"
+    if args.print_cwd:
+        print(directory)
+        return
     name = path.rsplit("/", 1)[-1]
     dot = name.rfind(".")
     stem = name[:dot] if dot > 0 else name
