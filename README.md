@@ -57,6 +57,12 @@ parcheado, `network_security_config.xml`, cadenas extraídas…) y sube
 capturas y logcat como artefacto. El workflow *Validate* además verifica que
 `dist/` y `registry.json` estén al día en cada push.
 
+El release de OM solo trae ABIs ARM, y una imagen x86_64 puede negarse a
+instalarlo; por eso la instalación es *best effort*: si el APK no entra, su
+`apktool` se ejecuta igualmente desde el APK empujado al dispositivo
+(`app_process` con `CLASSPATH`), y las capturas muestran la pantalla del
+emulador en vez de la de OM.
+
 El formato completo está en [SCHEMA.md](SCHEMA.md). Cada `.omplugin` es un ZIP reproducible (entradas sin comprimir, marca fija) con `manifest.json` e `icon.png`; el `registry.json` de la raíz indexa todo con su SHA-256.
 
 ## English summary
