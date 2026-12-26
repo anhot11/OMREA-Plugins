@@ -20,7 +20,11 @@ OMREA-Plugins/
   scripts/
     build_registry.py      # validate + package + index (stdlib only)
     make_assets.py         # regenerate icon.png / preview.png (needs Pillow)
+  tools/
+    simulate_command.py    # reproduces OpenManager's placeholder substitution
+    emulator-plugin-test.sh# runs every plugin command on an Android emulator
   .github/workflows/       # CI validates dist/ and registry.json on every push
+                           # and verifies the plugins on a real emulator
 ```
 
 ## Conventions
