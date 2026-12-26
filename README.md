@@ -4,6 +4,9 @@ Plugins (`.omplugin`) para [OpenManager](https://github.com/uamo11/OpenManager),
 
 **Autor:** [anhot11](https://github.com/anhot11) · **Licencia:** MIT · **Esquema:** OpenManager v1
 
+[![Validate](https://img.shields.io/github/actions/workflow/status/anhot11/OMREA-Plugins/validate.yml?label=Validate)](https://github.com/anhot11/OMREA-Plugins/actions/workflows/validate.yml)
+[![Emulator Verification](https://img.shields.io/github/actions/workflow/status/anhot11/OMREA-Plugins/emulator.yml?label=Emulator%20Verification)](https://github.com/anhot11/OMREA-Plugins/actions/workflows/emulator.yml)
+
 ## Instalar este repositorio en OpenManager
 
 OpenManager trae por defecto el repositorio oficial (`uamo11/OpenManager-Plugins`). Para añadir este:
