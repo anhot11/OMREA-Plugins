@@ -65,7 +65,7 @@ adb shell "mkdir -p $WORK/om-box" > /dev/null
 rm -rf ombox
 mkdir -p ombox
 USED_ABI=""
-for ABI in x86_64 armeabi-v7a; do
+for ABI in arm64-v8a x86_64 armeabi-v7a; do
     if unzip -o -j "$OM_APK" "lib/$ABI/libom_box.so" -d ombox/ > /dev/null 2>&1; then
         USED_ABI=$ABI
         break
