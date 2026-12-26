@@ -48,10 +48,10 @@
       "name": "App ID Editor",
       "version": "1.0.0",
       "author": "anhot11",
-      "description": "Edit app identifiers in three ways. Show IDs prints the identifiers that vary between phones (android_id, serial, model) before you touch them; Set APK Package rewrites the package id of an APK with the built-in apktool and rebuilds it unsigned; Randomize IDs writes a fresh android_id (and ro.serialno with a root session), like the old CLEAR AB scripts but portable across phones.",
+      "description": "Edit app identifiers in four ways. Show IDs prints the identifiers that vary between phones (android_id, serial, model) before you touch them; Root Recon reports su flavor, SELinux, /system mount state and verified boot when a root session is available; Set APK Package rewrites the package id of an APK with the built-in apktool and rebuilds it unsigned; Randomize IDs writes a fresh android_id and, with root, ro.serialno and ro.product.model/brand too - like the old CLEAR AB scripts but portable across phones.",
       "downloadUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/dist/app-id-editor-1.0.0.omplugin",
-      "sha256": "c87ca48e4f5f21389ff769caf535748be8b0f567567a8435baf0e4106c5ec6ee",
-      "sizeBytes": 7559,
+      "sha256": "1e4f2e03e56b78ddcf1eccdeae8ee1098e3b1ea5691dd14cf94334e02dc22047",
+      "sizeBytes": 9437,
       "permissions": [
         "file.read",
         "terminal.exec"
@@ -79,11 +79,18 @@
           "type": "bool",
           "defaultValue": "false",
           "description": "Randomize IDs also changes ro.serialno with resetprop, which needs a root session."
+        },
+        {
+          "key": "random_model",
+          "title": "Also randomize ro.product.model/brand",
+          "type": "bool",
+          "defaultValue": "false",
+          "description": "Deep identity: resetprop ro.product.model and ro.product.brand too (needs a root session)."
         }
       ],
       "translations": {
         "es": {
-          "description": "Edita identificadores de apps de tres formas. Show IDs imprime los identificadores que varían entre teléfonos (android_id, serial, modelo) antes de tocarlos; Set APK Package reescribe el id de paquete de un APK con el apktool integrado y lo recompila sin firmar; Randomize IDs escribe un android_id nuevo (y ro.serialno con sesión root), como los viejos scripts CLEAR AB pero portables entre teléfonos."
+          "description": "Edita identificadores de apps de cuatro formas. Show IDs imprime los identificadores que varían entre teléfonos (android_id, serial, modelo) antes de tocarlos; Root Recon informa de su, SELinux, el montaje de /system y el verified boot cuando hay sesión root; Set APK Package reescribe el id de paquete de un APK con el apktool integrado y lo recompila sin firmar; Randomize IDs escribe un android_id nuevo y, con root, también ro.serialno y ro.product.model/brand - como los viejos scripts CLEAR AB pero portables."
         }
       },
       "minVersionCode": 243

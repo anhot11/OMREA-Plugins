@@ -8,7 +8,7 @@
   "category": "Reverse Engineering",
   "icon": "icon.png",
   "minVersionCode": 243,
-  "description": "Edit app identifiers in three ways. Show IDs prints the identifiers that vary between phones (android_id, serial, model) before you touch them; Set APK Package rewrites the package id of an APK with the built-in apktool and rebuilds it unsigned; Randomize IDs writes a fresh android_id (and ro.serialno with a root session), like the old CLEAR AB scripts but portable across phones.",
+  "description": "Edit app identifiers in four ways. Show IDs prints the identifiers that vary between phones (android_id, serial, model) before you touch them; Root Recon reports su flavor, SELinux, /system mount state and verified boot when a root session is available; Set APK Package rewrites the package id of an APK with the built-in apktool and rebuilds it unsigned; Randomize IDs writes a fresh android_id and, with root, ro.serialno and ro.product.model/brand too - like the old CLEAR AB scripts but portable across phones.",
   "permissions": [
     "file.read",
     "terminal.exec"
@@ -27,6 +27,13 @@
       "type": "bool",
       "defaultValue": "false",
       "description": "Randomize IDs also changes ro.serialno with resetprop, which needs a root session."
+    },
+    {
+      "key": "random_model",
+      "title": "Also randomize ro.product.model/brand",
+      "type": "bool",
+      "defaultValue": "false",
+      "description": "Deep identity: resetprop ro.product.model and ro.product.brand too (needs a root session)."
     }
   ],
   "actions": [
@@ -42,10 +49,23 @@
       }
     },
     {
+      "id": "root_info",
+      "type": "folder_action",
+      "title": "Root Recon",
+      "icon": "terminal",
+      "runner": {
+        "kind": "terminal_command",
+        "commandTemplate": "echo == Root recon ==; if command -v su >/dev/null 2>&1 && su 0 id >/dev/null 2>&1; then echo \"su: $(su 0 id 2>/dev/null | head -n 1)\"; echo \"SELinux: $(su 0 getenforce 2>/dev/null)\"; else echo \"su: not available (shallow mode)\"; echo \"SELinux: $(getenforce 2>/dev/null || echo unknown)\"; fi; echo \"/system: $(mount 2>/dev/null | grep ' /system ' | head -n 1 || echo unknown)\"; echo \"verified boot: $(getprop ro.boot.verifiedbootstate 2>/dev/null || echo unknown)\"; for _p in com.topjohnwu.magisk eu.chainfire.supersu de.robv.android.xposed com.noshufou.android.su; do if pm list packages 2>/dev/null | grep -q \"$_p\"; then echo \"root package: $_p\"; fi; done",
+        "cwd": "{dir}"
+      }
+    },
+    {
       "id": "set_apk_package",
       "type": "file_action",
       "title": "Set APK Package ID",
-      "extensions": ["apk"],
+      "extensions": [
+        "apk"
+      ],
       "icon": "terminal",
       "runner": {
         "kind": "terminal_command",
@@ -60,14 +80,14 @@
       "icon": "terminal",
       "runner": {
         "kind": "terminal_command",
-        "commandTemplate": "echo == App ID editor: randomizing ==; _n=$(head -c 24 /dev/urandom | tr -dc 'a-f0-9' | head -c 16); if settings put secure android_id \"$_n\" 2>/dev/null; then echo \"android_id -> $(settings get secure android_id)\"; else echo \"android_id: could not write (needs a root or Shizuku session)\"; fi; if [ {setting.random_serial} = \"true\" ]; then if command -v resetprop >/dev/null 2>&1; then _s=$(head -c 16 /dev/urandom | tr -dc '0-9' | head -c 8); resetprop ro.serialno \"$_s\" && echo \"ro.serialno -> $(getprop ro.serialno)\"; else echo \"resetprop not available: serial unchanged\"; fi; fi; echo \"Done. Some IDs apply after a reboot or an app restart.\"",
+        "commandTemplate": "echo == App ID editor: randomizing ==; _n=$(head -c 24 /dev/urandom | tr -dc 'a-f0-9' | head -c 16); if settings put secure android_id \"$_n\" 2>/dev/null; then echo \"android_id -> $(settings get secure android_id)\"; else echo \"android_id: could not write (needs a root or Shizuku session)\"; fi; if [ {setting.random_serial} = \"true\" ]; then if command -v resetprop >/dev/null 2>&1; then _s=$(head -c 16 /dev/urandom | tr -dc '0-9' | head -c 8); resetprop ro.serialno \"$_s\" && echo \"ro.serialno -> $(getprop ro.serialno)\"; else echo \"resetprop not available: serial unchanged\"; fi; else echo \"ro.serialno: kept (enable the random_serial setting)\"; fi; if [ {setting.random_model} = \"true\" ]; then if command -v resetprop >/dev/null 2>&1; then _m=$(head -c 12 /dev/urandom | tr -dc 'a-zA-Z' | head -c 6); resetprop ro.product.model \"OM-$_m\" && resetprop ro.product.brand \"OM\" && echo \"model -> $(getprop ro.product.model) $(getprop ro.product.brand)\"; else echo \"resetprop not available: model unchanged\"; fi; fi; echo \"Done. Some IDs apply after a reboot or an app restart.\"",
         "cwd": "{dir}"
       }
     }
   ],
   "translations": {
     "es": {
-      "description": "Edita identificadores de apps de tres formas. Show IDs imprime los identificadores que varían entre teléfonos (android_id, serial, modelo) antes de tocarlos; Set APK Package reescribe el id de paquete de un APK con el apktool integrado y lo recompila sin firmar; Randomize IDs escribe un android_id nuevo (y ro.serialno con sesión root), como los viejos scripts CLEAR AB pero portables entre teléfonos."
+      "description": "Edita identificadores de apps de cuatro formas. Show IDs imprime los identificadores que varían entre teléfonos (android_id, serial, modelo) antes de tocarlos; Root Recon informa de su, SELinux, el montaje de /system y el verified boot cuando hay sesión root; Set APK Package reescribe el id de paquete de un APK con el apktool integrado y lo recompila sin firmar; Randomize IDs escribe un android_id nuevo y, con root, también ro.serialno y ro.product.model/brand - como los viejos scripts CLEAR AB pero portables."
     }
   }
 }
