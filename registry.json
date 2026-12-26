@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "name": "OMREA Plugins",
+  "description": "Reverse-engineering plugins (.omplugin) for OpenManager, by anhot11",
+  "homepage": "https://github.com/anhot11/OMREA-Plugins",
+  "items": [
+    {
+      "format": "omplugin",
+      "id": "com.anhot11.omrea.apk-strings",
+      "name": "APK Strings",
+      "version": "1.0.0",
+      "author": "anhot11",
+      "description": "Extract the printable strings of an APK, DEX, JAR, .so or any binary into a .strings.txt file next to it, to find URLs, keys and hidden text fast. It uses strings when it is there (Linux plugin or TermEx) and otherwise a built-in grep fallback that works on any file. The minimum length is a setting.",
+      "downloadUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/dist/apk-strings-1.0.0.omplugin",
+      "sha256": "a57063656b20b33c1d423e9c1fb9522263910a216f4abc5861d915e5d26318ff",
+      "sizeBytes": 8121,
+      "permissions": [
+        "file.read",
+        "terminal.exec"
+      ],
+      "tags": [
+        "plugin",
+        "apk-strings"
+      ],
+      "category": "Reverse Engineering",
+      "iconUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/plugins/apk-strings/icon.png?v=b18d9252",
+      "screenshots": [
+        "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/plugins/apk-strings/preview.png"
+      ],
+      "settings": [
+        {
+          "key": "min_len",
+          "title": "Minimum string length",
+          "type": "int",
+          "defaultValue": "6",
+          "description": "Strings shorter than this are skipped (3 to 64)."
+        }
+      ],
+      "translations": {
+        "es": {
+          "description": "Extrae las cadenas imprimibles de un APK, DEX, JAR, .so o cualquier binario a un archivo .strings.txt junto a él, para encontrar URLs, claves y texto oculto rápido. Usa strings cuando existe (plugin Linux o TermEx) y si no un grep integrado que funciona con cualquier archivo. La longitud mínima es un ajuste."
+        }
+      }
+    },
+    {
+      "format": "omplugin",
+      "id": "com.anhot11.omrea.bypass-pairip",
+      "name": "PairIP Bypass",
+      "version": "1.0.0",
+      "author": "anhot11",
+      "description": "Scan and patch Google's PairIP protection: the VM-based check (libpairipcore.so) behind the \"Get this app from Play\" screen. Scan lists the PairIP and Play Integrity markers inside an APK; Bypass decodes it with the built-in apktool, removes the PairIP native libraries, neutralizes the pairip strings in the PairIP/Integrity smali and in AndroidManifest.xml, and rebuilds an unsigned APK to sign with OpenManager's own signer.",
+      "downloadUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/dist/bypass-pairip-1.0.0.omplugin",
+      "sha256": "b112048d74d8b5865591b71fd8d467410147ccbf7ad6646519bcfdfe611a80d7",
+      "sizeBytes": 8474,
+      "permissions": [
+        "file.read",
+        "terminal.exec"
+      ],
+      "tags": [
+        "plugin",
+        "bypass-pairip"
+      ],
+      "category": "Reverse Engineering",
+      "iconUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/plugins/bypass-pairip/icon.png?v=06cca622",
+      "screenshots": [
+        "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/plugins/bypass-pairip/preview.png"
+      ],
+      "settings": [
+        {
+          "key": "remove_libs",
+          "title": "Remove PairIP libraries",
+          "type": "bool",
+          "defaultValue": "true",
+          "description": "Delete libpairip*.so from the decoded APK before rebuilding."
+        },
+        {
+          "key": "patch_smali",
+          "title": "Patch PairIP smali",
+          "type": "bool",
+          "defaultValue": "true",
+          "description": "Replace pairip/PairIP/PAIRIP with bypassed/Bypassed/BYPASSED in the *pairip* and *integrity* smali files and in AndroidManifest.xml."
+        },
+        {
+          "key": "write_report",
+          "title": "Write a report file",
+          "type": "bool",
+          "defaultValue": "false",
+          "description": "Also save the PairIP markers found to <name>-pairip-report.txt next to the APK."
+        }
+      ],
+      "translations": {
+        "es": {
+          "description": "Escanea y parchea la protección PairIP de Google: la comprobación basada en VM (libpairipcore.so) detrás de la pantalla \"Get this app from Play\". Scan lista los marcadores PairIP y de Play Integrity dentro de un APK; Bypass lo decodifica con el apktool integrado, quita las bibliotecas nativas de PairIP, neutraliza las cadenas pairip en el smali de PairIP/Integrity y en AndroidManifest.xml, y recompila un APK sin firmar para firmarlo con el firmador de OpenManager."
+        }
+      }
+    },
+    {
+      "format": "omplugin",
+      "id": "com.anhot11.omrea.bypass-root-detect",
+      "name": "Root Detect Bypass",
+      "version": "1.0.0",
+      "author": "anhot11",
+      "description": "Patch root-detection strings in a .smali file right inside OpenManager. Scan reports which common root markers it contains (su paths, test-keys, Magisk, Xposed, superuser, rooted); the patch replaces the classic ones with harmless values and accepts your own from=to pairs in the settings. A .orig backup is kept when you ask for it.",
+      "downloadUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/dist/bypass-root-detect-1.0.0.omplugin",
+      "sha256": "db33ea91e6032e1a85618c7049771d53360555e4bd7cba01ba25a78a99e26656",
+      "sizeBytes": 7513,
+      "permissions": [
+        "file.read",
+        "terminal.exec"
+      ],
+      "tags": [
+        "plugin",
+        "bypass-root-detect"
+      ],
+      "category": "Reverse Engineering",
+      "iconUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/plugins/bypass-root-detect/icon.png?v=fa8f7f6b",
+      "screenshots": [
+        "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/plugins/bypass-root-detect/preview.png"
+      ],
+      "settings": [
+        {
+          "key": "backup",
+          "title": "Keep a .orig backup",
+          "type": "bool",
+          "defaultValue": "true",
+          "description": "Copy the file to <name>.orig before patching it in place."
+        },
+        {
+          "key": "extra_pairs",
+          "title": "Extra replacements",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Your own replacements, one per line, as from=to. They are applied after the built-in ones."
+        }
+      ],
+      "translations": {
+        "es": {
+          "description": "Parchea cadenas de detección de root en un archivo .smali desde OpenManager. Scan informa cuáles contiene (rutas de su, test-keys, Magisk, Xposed, superuser, rooted); el parche reemplaza las clásicas por valores inofensivos y acepta tus propios pares de=para en los ajustes. Guarda una copia .orig cuando lo pides."
+        }
+      }
+    },
+    {
+      "format": "omplugin",
+      "id": "com.anhot11.omrea.bypass-ssl-pinning",
+      "name": "SSL Pinning Bypass",
+      "version": "1.0.0",
+      "author": "anhot11",
+      "description": "Three tools to get past certificate pinning. Generate writes a ready network_security_config.xml (trusts user-installed CA certificates, no pins) into a folder; Strip Pins removes the <pin-set> entries from an existing config XML; Patch Smali neutralizes the common pinning markers (CertificatePinner, pin-sha256, Public-Key-Pins, ssl-pinning) in a .smali file.",
+      "downloadUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/dist/bypass-ssl-pinning-1.0.0.omplugin",
+      "sha256": "0b49df66d1f7a31d2571901ff10ac0f3b1459013d6fab845a6d352e38603a9ba",
+      "sizeBytes": 6367,
+      "permissions": [
+        "file.read",
+        "terminal.exec"
+      ],
+      "tags": [
+        "plugin",
+        "bypass-ssl-pinning"
+      ],
+      "category": "Reverse Engineering",
+      "iconUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/plugins/bypass-ssl-pinning/icon.png?v=a9621f25",
+      "screenshots": [
+        "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/plugins/bypass-ssl-pinning/preview.png"
+      ],
+      "translations": {
+        "es": {
+          "description": "Tres herramientas para saltarte el certificate pinning. Generate escribe un network_security_config.xml listo (confía en los certificados CA instalados por el usuario, sin pins) en una carpeta; Strip Pins quita las entradas <pin-set> de un XML de configuración existente; Patch Smali neutraliza los marcadores comunes de pinning (CertificatePinner, pin-sha256, Public-Key-Pins, ssl-pinning) en un archivo .smali."
+        }
+      },
+      "minVersionCode": 243
+    },
+    {
+      "format": "omplugin",
+      "id": "com.anhot11.omrea.run-shell",
+      "name": "Run Shell Script",
+      "version": "1.0.0",
+      "author": "anhot11",
+      "description": "Run a .sh script from the OpenManager file list in the built-in terminal, like the Python Runner does for .py. It works with the phone shell (mksh), with bash or ksh when you have them (TermEx, Linux plugin), and can echo every command with -x. The script runs in its folder.",
+      "downloadUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/dist/run-shell-1.0.0.omplugin",
+      "sha256": "578cc3dcbf2f552ac675e2736e189a4ff1ee2f61e372ed8c7252b0cc96f7b076",
+      "sizeBytes": 5578,
+      "permissions": [
+        "terminal.exec",
+        "file.read"
+      ],
+      "tags": [
+        "plugin",
+        "run-shell"
+      ],
+      "category": "Scripting",
+      "iconUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/plugins/run-shell/icon.png?v=82ed9186",
+      "screenshots": [
+        "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/plugins/run-shell/preview.png"
+      ],
+      "settings": [
+        {
+          "key": "interpreter",
+          "title": "Interpreter",
+          "type": "select",
+          "defaultValue": "auto",
+          "options": [
+            "auto",
+            "sh",
+            "bash",
+            "ksh",
+            "ash"
+          ],
+          "description": "auto uses bash when it is installed, otherwise sh."
+        },
+        {
+          "key": "verbose",
+          "title": "Verbose (-x)",
+          "type": "bool",
+          "defaultValue": "false",
+          "description": "Run the script with -x, printing every command."
+        }
+      ],
+      "translations": {
+        "es": {
+          "description": "Ejecuta un script .sh desde la lista de archivos de OpenManager en la terminal integrada, como el Python Runner con los .py. Funciona con el shell del teléfono (mksh), con bash o ksh si los tienes (TermEx, plugin Linux), y puede mostrar cada comando con -x. El script se ejecuta en su carpeta."
+        }
+      }
+    },
+    {
+      "format": "omplugin",
+      "id": "com.anhot11.omrea.text-tools",
+      "name": "Text Tools (RE)",
+      "version": "1.0.0",
+      "author": "anhot11",
+      "description": "Five offline tools for the text editor selection menu, made for reverse engineering: copy the SHA-256 of the selected text, Base64-encode or decode it, and URL-encode or decode it. Everything happens on the phone, without network or account.",
+      "downloadUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/dist/text-tools-1.0.0.omplugin",
+      "sha256": "a9b04aa4a236ec24364b4fc553b13d34daadb8553544dd13ab430a8ec6a9ee8d",
+      "sizeBytes": 8141,
+      "permissions": [
+        "editor.selection",
+        "clipboard.write"
+      ],
+      "tags": [
+        "plugin",
+        "text-tools"
+      ],
+      "category": "Editor",
+      "iconUrl": "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/plugins/text-tools/icon.png?v=6b7bacf8",
+      "screenshots": [
+        "https://raw.githubusercontent.com/anhot11/OMREA-Plugins/main/plugins/text-tools/preview.png"
+      ],
+      "translations": {
+        "es": {
+          "description": "Cinco herramientas sin conexión para el menú de selección del editor de texto, hechas para ingeniería inversa: copia el SHA-256 del texto seleccionado, conviértelo a Base64 o desde Base64, y conviértelo a URL o desde URL. Todo ocurre en el teléfono, sin red ni cuenta."
+        }
+      }
+    }
+  ]
+}

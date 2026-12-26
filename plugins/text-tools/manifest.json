@@ -1,0 +1,73 @@
+{
+  "format": "omplugin",
+  "schemaVersion": 1,
+  "id": "com.anhot11.omrea.text-tools",
+  "name": "Text Tools (RE)",
+  "version": "1.0.0",
+  "author": "anhot11",
+  "category": "Editor",
+  "icon": "icon.png",
+  "description": "Five offline tools for the text editor selection menu, made for reverse engineering: copy the SHA-256 of the selected text, Base64-encode or decode it, and URL-encode or decode it. Everything happens on the phone, without network or account.",
+  "permissions": [
+    "editor.selection",
+    "clipboard.write"
+  ],
+  "settings": [],
+  "actions": [
+    {
+      "id": "sha256_copy",
+      "type": "editor_selection",
+      "title": "Copy SHA-256",
+      "icon": "hash",
+      "runner": {
+        "kind": "copy_transformed",
+        "transform": "sha256"
+      }
+    },
+    {
+      "id": "b64_encode_copy",
+      "type": "editor_selection",
+      "title": "Copy Base64",
+      "icon": "code",
+      "runner": {
+        "kind": "copy_transformed",
+        "transform": "base64_encode"
+      }
+    },
+    {
+      "id": "b64_decode_copy",
+      "type": "editor_selection",
+      "title": "Copy Base64 Decoded",
+      "icon": "code",
+      "runner": {
+        "kind": "copy_transformed",
+        "transform": "base64_decode"
+      }
+    },
+    {
+      "id": "url_encode_copy",
+      "type": "editor_selection",
+      "title": "Copy URL Encoded",
+      "icon": "link",
+      "runner": {
+        "kind": "copy_transformed",
+        "transform": "url_encode"
+      }
+    },
+    {
+      "id": "url_decode_copy",
+      "type": "editor_selection",
+      "title": "Copy URL Decoded",
+      "icon": "link",
+      "runner": {
+        "kind": "copy_transformed",
+        "transform": "url_decode"
+      }
+    }
+  ],
+  "translations": {
+    "es": {
+      "description": "Cinco herramientas sin conexión para el menú de selección del editor de texto, hechas para ingeniería inversa: copia el SHA-256 del texto seleccionado, conviértelo a Base64 o desde Base64, y conviértelo a URL o desde URL. Todo ocurre en el teléfono, sin red ni cuenta."
+    }
+  }
+}

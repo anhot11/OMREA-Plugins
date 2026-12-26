@@ -1,0 +1,43 @@
+{
+  "format": "omplugin",
+  "schemaVersion": 1,
+  "id": "com.anhot11.omrea.apk-strings",
+  "name": "APK Strings",
+  "version": "1.0.0",
+  "author": "anhot11",
+  "category": "Reverse Engineering",
+  "icon": "icon.png",
+  "description": "Extract the printable strings of an APK, DEX, JAR, .so or any binary into a .strings.txt file next to it, to find URLs, keys and hidden text fast. It uses strings when it is there (Linux plugin or TermEx) and otherwise a built-in grep fallback that works on any file. The minimum length is a setting.",
+  "permissions": [
+    "file.read",
+    "terminal.exec"
+  ],
+  "settings": [
+    {
+      "key": "min_len",
+      "title": "Minimum string length",
+      "type": "int",
+      "defaultValue": "6",
+      "description": "Strings shorter than this are skipped (3 to 64)."
+    }
+  ],
+  "actions": [
+    {
+      "id": "extract_strings",
+      "type": "file_action",
+      "title": "Extract Strings",
+      "extensions": ["apk", "dex", "so", "jar", "odex", "vdex", "bin", "axml"],
+      "icon": "terminal",
+      "runner": {
+        "kind": "terminal_command",
+        "commandTemplate": "_f={path}; _o={stem}.strings.txt; _l={setting.min_len}; if [ $_l -lt 3 ]; then _l=3; fi; if [ $_l -gt 64 ]; then _l=64; fi; _p=\"[ -~]{${_l},}\"; echo == Strings of: {name} ==; if command -v strings >/dev/null 2>&1; then strings -n \"$_l\" \"$_f\" >\"$_o\"; elif command -v tr >/dev/null 2>&1; then tr -d '\\000' <\"$_f\" | grep -oE \"$_p\" >\"$_o\"; else grep -oE \"$_p\" \"$_f\" >\"$_o\"; fi; _c=$(grep -c . \"$_o\" 2>/dev/null || true); echo \"Wrote $_c strings to\"; echo {dir}/{stem}.strings.txt; echo \"-- first lines:\"; head -n 12 \"$_o\"",
+        "cwd": "{dir}"
+      }
+    }
+  ],
+  "translations": {
+    "es": {
+      "description": "Extrae las cadenas imprimibles de un APK, DEX, JAR, .so o cualquier binario a un archivo .strings.txt junto a él, para encontrar URLs, claves y texto oculto rápido. Usa strings cuando existe (plugin Linux o TermEx) y si no un grep integrado que funciona con cualquier archivo. La longitud mínima es un ajuste."
+    }
+  }
+}

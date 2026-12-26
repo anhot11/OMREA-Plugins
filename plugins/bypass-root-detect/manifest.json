@@ -1,0 +1,62 @@
+{
+  "format": "omplugin",
+  "schemaVersion": 1,
+  "id": "com.anhot11.omrea.bypass-root-detect",
+  "name": "Root Detect Bypass",
+  "version": "1.0.0",
+  "author": "anhot11",
+  "category": "Reverse Engineering",
+  "icon": "icon.png",
+  "description": "Patch root-detection strings in a .smali file right inside OpenManager. Scan reports which common root markers it contains (su paths, test-keys, Magisk, Xposed, superuser, rooted); the patch replaces the classic ones with harmless values and accepts your own from=to pairs in the settings. A .orig backup is kept when you ask for it.",
+  "permissions": [
+    "file.read",
+    "terminal.exec"
+  ],
+  "settings": [
+    {
+      "key": "backup",
+      "title": "Keep a .orig backup",
+      "type": "bool",
+      "defaultValue": "true",
+      "description": "Copy the file to <name>.orig before patching it in place."
+    },
+    {
+      "key": "extra_pairs",
+      "title": "Extra replacements",
+      "type": "string",
+      "defaultValue": "",
+      "description": "Your own replacements, one per line, as from=to. They are applied after the built-in ones."
+    }
+  ],
+  "actions": [
+    {
+      "id": "root_scan",
+      "type": "file_action",
+      "title": "Scan Root Detection",
+      "extensions": ["smali"],
+      "icon": "search",
+      "runner": {
+        "kind": "terminal_command",
+        "commandTemplate": "_s={path}; echo == Root detection scan: {name} ==; _n=0; for _p in \"/system/bin/su\" \"/system/xbin/su\" \"/sbin/su\" test-keys magisk Magisk Xposed xposed superuser rooted; do _c=$(grep -ci \"$_p\" \"$_s\" 2>/dev/null || echo 0); if [ \"$_c\" != \"0\" ]; then echo \"$_c line(s): $_p\"; _n=1; fi; done; if [ $_n = \"0\" ]; then echo \"no common root markers found\"; else echo \"-- run the Patch Root Detection action to replace them\"; fi",
+        "cwd": "{dir}"
+      }
+    },
+    {
+      "id": "root_patch",
+      "type": "file_action",
+      "title": "Patch Root Detection",
+      "extensions": ["smali"],
+      "icon": "terminal",
+      "runner": {
+        "kind": "terminal_command",
+        "commandTemplate": "_s={path}; _bk={setting.backup}; _ex={setting.extra_pairs}; if [ $_bk = \"true\" ]; then cp \"$_s\" \"$_s.orig\"; fi; if [ -n \"$_ex\" ]; then printf '%s\\n' \"$_ex\" > \"{$_s}.pairs\"; fi; _t=\"{$_s}.tmp\"; : >\"$_t\"; while IFS= read -r _line; do _line=${_line/\"system/bin/su\"/\"system/bin/sh\"}; _line=${_line/\"system/xbin/su\"/\"system/xbin/sh\"}; _line=${_line/\"sbin/su\"/\"sbin/sh\"}; _line=${_line/\"test-keys\"/\"release-keys\"}; _line=${_line/\"Magisk\"/\"MagiskBypass\"}; _line=${_line/\"magisk\"/\"magiskbypass\"}; _line=${_line/\"Xposed\"/\"XposedBypass\"}; _line=${_line/\"xposed\"/\"xposedbypass\"}; _line=${_line/\"superuser\"/\"superuserbypass\"}; _line=${_line/\"rooted\"/\"notrooted\"}; if [ -f \"{$_s}.pairs\" ]; then while IFS= read -r _pair; do if [ -n \"$_pair\" ]; then _pf=${_pair%%=*}; _pt=${_pair#*=}; _line=${_line/\"$_pf\"/\"$_pt\"}; fi; done < \"{$_s}.pairs\"; fi; printf '%s\\n' \"$_line\" >>\"$_t\"; done <\"$_s\"; mv \"$_t\" \"$_s\"; if [ -f \"{$_s}.pairs\" ]; then rm -f \"{$_s}.pairs\"; fi; echo == Root detection patched: {name} ==; echo \"Replacements: su paths to sh paths, test-keys to release-keys, Magisk/Xposed/superuser/rooted to bypass variants\"",
+        "cwd": "{dir}"
+      }
+    }
+  ],
+  "translations": {
+    "es": {
+      "description": "Parchea cadenas de detección de root en un archivo .smali desde OpenManager. Scan informa cuáles contiene (rutas de su, test-keys, Magisk, Xposed, superuser, rooted); el parche reemplaza las clásicas por valores inofensivos y acepta tus propios pares de=para en los ajustes. Guarda una copia .orig cuando lo pides."
+    }
+  }
+}

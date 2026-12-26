@@ -1,0 +1,51 @@
+{
+  "format": "omplugin",
+  "schemaVersion": 1,
+  "id": "com.anhot11.omrea.run-shell",
+  "name": "Run Shell Script",
+  "version": "1.0.0",
+  "author": "anhot11",
+  "category": "Scripting",
+  "icon": "icon.png",
+  "description": "Run a .sh script from the OpenManager file list in the built-in terminal, like the Python Runner does for .py. It works with the phone shell (mksh), with bash or ksh when you have them (TermEx, Linux plugin), and can echo every command with -x. The script runs in its folder.",
+  "permissions": [
+    "terminal.exec",
+    "file.read"
+  ],
+  "settings": [
+    {
+      "key": "interpreter",
+      "title": "Interpreter",
+      "type": "select",
+      "defaultValue": "auto",
+      "options": ["auto", "sh", "bash", "ksh", "ash"],
+      "description": "auto uses bash when it is installed, otherwise sh."
+    },
+    {
+      "key": "verbose",
+      "title": "Verbose (-x)",
+      "type": "bool",
+      "defaultValue": "false",
+      "description": "Run the script with -x, printing every command."
+    }
+  ],
+  "actions": [
+    {
+      "id": "run_sh",
+      "type": "file_action",
+      "title": "Run Shell Script",
+      "extensions": ["sh"],
+      "icon": "terminal",
+      "runner": {
+        "kind": "terminal_command",
+        "commandTemplate": "_i={setting.interpreter}; if [ $_i = auto ]; then if command -v bash >/dev/null 2>&1; then _i=bash; else _i=sh; fi; fi; _v={setting.verbose}; _f=\"\"; if [ $_v = true ]; then _f=-x; fi; echo == Running: {name} ==; command \"$_i\" $_f {path}; _r=$?; echo == Exit code: $_r ==; exit $_r",
+        "cwd": "{dir}"
+      }
+    }
+  ],
+  "translations": {
+    "es": {
+      "description": "Ejecuta un script .sh desde la lista de archivos de OpenManager en la terminal integrada, como el Python Runner con los .py. Funciona con el shell del teléfono (mksh), con bash o ksh si los tienes (TermEx, plugin Linux), y puede mostrar cada comando con -x. El script se ejecuta en su carpeta."
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "format": "omplugin",
+  "schemaVersion": 1,
+  "id": "com.anhot11.omrea.bypass-ssl-pinning",
+  "name": "SSL Pinning Bypass",
+  "version": "1.0.0",
+  "author": "anhot11",
+  "category": "Reverse Engineering",
+  "icon": "icon.png",
+  "minVersionCode": 243,
+  "description": "Three tools to get past certificate pinning. Generate writes a ready network_security_config.xml (trusts user-installed CA certificates, no pins) into a folder; Strip Pins removes the <pin-set> entries from an existing config XML; Patch Smali neutralizes the common pinning markers (CertificatePinner, pin-sha256, Public-Key-Pins, ssl-pinning) in a .smali file.",
+  "permissions": [
+    "file.read",
+    "terminal.exec"
+  ],
+  "settings": [],
+  "actions": [
+    {
+      "id": "nsc_generate",
+      "type": "folder_action",
+      "title": "Generate NSC",
+      "icon": "terminal",
+      "runner": {
+        "kind": "terminal_command",
+        "commandTemplate": "_f={dir}/network_security_config.xml; printf '<?xml version=\"1.0\" encoding=\"utf-8\"?>\\n<network-security-config>\\n\\t<base-config cleartextTrafficPermitted=\"true\">\\n\\t\\t<trust-anchors>\\n\\t\\t\\t<certificates src=\"system\" />\\n\\t\\t\\t<certificates src=\"user\" />\\n\\t\\t</trust-anchors>\\n\\t</base-config>\\n\\t<debug-overrides>\\n\\t\\t<trust-anchors>\\n\\t\\t\\t<certificates src=\"user\" />\\n\\t\\t</trust-anchors>\\n\\t</debug-overrides>\\n</network-security-config>\\n' >\"$_f\"; echo == Written: {dir}/network_security_config.xml ==; echo \"In AndroidManifest.xml, add to the <application> tag:\"; echo '  android:networkSecurityConfig=\"@xml/network_security_config\"'; echo \"It trusts user-installed CA certificates and sets no pins.\"",
+        "cwd": "{dir}"
+      }
+    },
+    {
+      "id": "nsc_strip_pins",
+      "type": "file_action",
+      "title": "Strip Pins (XML)",
+      "extensions": ["xml"],
+      "icon": "terminal",
+      "runner": {
+        "kind": "terminal_command",
+        "commandTemplate": "_s={path}; _t=\"{$_s}.tmp\"; while IFS= read -r _line; do case \"$_line\" in *\"<pin-set\"*) ;; *\"<pin \"*) ;; *\"</pin>\"*) ;; *\"</pin-set>\"*) ;; *) printf '%s\\n' \"$_line\" ;; esac; done <\"$_s\" >\"$_t\"; mv \"$_t\" \"$_s\"; echo == Pins removed from: {name} ==; echo 'Check that it keeps <trust-anchors> with <certificates src=\"system\" /> and <certificates src=\"user\" />.'",
+        "cwd": "{dir}"
+      }
+    },
+    {
+      "id": "smali_pin_bypass",
+      "type": "file_action",
+      "title": "Patch Smali Pins",
+      "extensions": ["smali"],
+      "icon": "terminal",
+      "runner": {
+        "kind": "terminal_command",
+        "commandTemplate": "_s={path}; _t=\"{$_s}.tmp\"; while IFS= read -r _line; do _line=${_line/\"CertificatePinner\"/\"CertificatePinnerBypass\"}; _line=${_line/\"certificatePinner\"/\"certificatePinnerBypass\"}; _line=${_line/\"pin-sha256\"/\"pin-sha256-bypass\"}; _line=${_line/\"Public-Key-Pins\"/\"Public-Key-Pins-Bypass\"}; _line=${_line/\"ssl-pinning\"/\"ssl-pinning-bypass\"}; _line=${_line/\"SSL-Pinning\"/\"SSL-Pinning-Bypass\"}; printf '%s\\n' \"$_line\" >>\"$_t\"; done <\"$_s\"; mv \"$_t\" \"$_s\"; echo == Pinning markers patched in: {name} ==; echo \"For a full bypass also generate a network_security_config.xml with the folder action.\"",
+        "cwd": "{dir}"
+      }
+    }
+  ],
+  "translations": {
+    "es": {
+      "description": "Tres herramientas para saltarte el certificate pinning. Generate escribe un network_security_config.xml listo (confía en los certificados CA instalados por el usuario, sin pins) en una carpeta; Strip Pins quita las entradas <pin-set> de un XML de configuración existente; Patch Smali neutraliza los marcadores comunes de pinning (CertificatePinner, pin-sha256, Public-Key-Pins, ssl-pinning) en un archivo .smali."
+    }
+  }
+}
