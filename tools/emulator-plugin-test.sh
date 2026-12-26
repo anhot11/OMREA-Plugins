@@ -44,6 +44,7 @@ while [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" != "1" ]; do
     sleep 3
 done
 echo ">>> Emulator booted: $(adb shell getprop ro.product.model | tr -d '\r') / Android $(adb shell getprop ro.build.version.release | tr -d '\r')"
+echo ">>> Device ABIs: $(adb shell getprop ro.product.cpu.abilist | tr -d '\r')"
 
 step "Install OpenManager (it provides apktool and om-box)"
 OM_APK=$(ls apk-to-test/*.apk 2>/dev/null | head -n 1)
@@ -51,10 +52,19 @@ if [ -z "$OM_APK" ]; then
     echo "ERROR: no OpenManager APK in apk-to-test/"
     exit 1
 fi
-adb install -r -d -t "$OM_APK" > /dev/null 2>&1 ||
-adb install -r -d -t --abi armeabi-v7a "$OM_APK" > /dev/null 2>&1 ||
-adb install -r -d -t --abi arm64-v8a "$OM_APK" > /dev/null 2>&1 ||
-{ echo "ERROR: OpenManager would not install on this emulator"; exit 1; }
+# The release APK ships ARM ABIs only: try the plain install first, then force
+# an ABI. The error of every attempt is printed, never swallowed.
+INSTALL_ARGS=""
+OUT=""
+for EXTRA in "" "--abi armeabi-v7a" "--abi arm64-v8a"; do
+    OUT=$(adb install -r -d -t $EXTRA "$OM_APK" 2>&1) && { INSTALL_ARGS="$EXTRA"; break; }
+done
+if [ -z "$INSTALL_ARGS" ]; then
+    echo "ERROR: OpenManager would not install on this emulator:"
+    echo "$OUT"
+    exit 1
+fi
+echo "  installed with: ${INSTALL_ARGS:-plain}"
 adb shell pm grant com.y.om android.permission.READ_EXTERNAL_STORAGE 2>/dev/null || true
 adb shell pm grant com.y.om android.permission.WRITE_EXTERNAL_STORAGE 2>/dev/null || true
 
