@@ -61,7 +61,7 @@ if [ -z "$OM_PATH" ]; then
     echo "ERROR: cannot locate the OpenManager APK on the device"
     exit 1
 fi
-adb shell "mkdir -p $WORK/om-box $WORK/fix" > /dev/null
+adb shell "mkdir -p $WORK/om-box" > /dev/null
 rm -rf ombox
 mkdir -p ombox
 USED_ABI=""
@@ -163,10 +163,10 @@ cat > fixtures/hello.sh <<'EOF'
 #!/system/bin/sh
 echo hello-from-omrea
 EOF
-adb push fixtures "$WORK/" > /dev/null
+adb push fixtures "$WORK/fix" > /dev/null
 
 step "Build the fixture APK with the built-in apktool"
-OUT=$(dev_cmd "apktool b fixtures/proj -o fixtures/test.apk && echo APKBUILT")
+OUT=$(dev_cmd "apktool b fix/proj -o fix/test.apk && echo APKBUILT")
 echo "$OUT"
 if echo "$OUT" | grep -q APKBUILT; then
     ok "apktool built fixtures/test.apk"
