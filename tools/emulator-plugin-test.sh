@@ -31,7 +31,7 @@ run_cmd() {
     cmdfile=$(mktemp)
     python3 tools/simulate_command.py "$manifest" "$action" --path "$path" --settings "$@" > "$cmdfile"
     adb push "$cmdfile" "$WORK/cmd.sh" > /dev/null
-    adb shell "export PATH=$WORK/om-box:\$PATH; cd $cwd; sh cmd.sh"
+    adb shell "export PATH=$WORK/om-box:\$PATH; cd $cwd; sh $WORK/cmd.sh"
     rm -f "$cmdfile"
 }
 
